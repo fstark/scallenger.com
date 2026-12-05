@@ -12,59 +12,11 @@
 <meta name="theme-color" content="#f6f0e1">
 <link rel="icon" href="play/icon-192.png">
 <link rel="apple-touch-icon" href="play/apple-touch-icon.png">
-<style>
-/* scallenger.com's home page (docs/ui.md#home-page), in the game's poster style (app/style.css). The game is in play/. */
-@font-face { font-family: "Pathway Gothic One"; src: url(fonts/PathwayGothicOne-latin.woff2) format("woff2"); }
-@font-face { font-family: "Nunito Sans"; font-weight: 400 700; src: url(fonts/NunitoSans-latin.woff2) format("woff2"); }
-:root {
-    --navy: #15304a; --cream: #f6f0e1; --paper: #fbf8f0; --sky: #8fd3ea; --sky2: #b9e4f2; --red: #d6453b;
-    --display: "Pathway Gothic One", sans-serif;
-}
-* { box-sizing: border-box; }
-html { background: var(--sky); }
-body {
-    margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-    font-family: "Nunito Sans", sans-serif; color: var(--navy);
-    background: repeating-conic-gradient(from -90deg at 50% 108%, var(--sky2) 0 6deg, var(--sky) 6deg 12deg) fixed;
-}
-header {
-    padding: calc(env(safe-area-inset-top, 0px) + 28px) 16px 20px; text-align: center; background: var(--cream);
-    border-bottom: 3px solid var(--navy); box-shadow: 0 3px 0 var(--cream), 0 6px 0 var(--navy);
-}
-h1 {
-    margin: 0; font: 400 clamp(64px, 18vw, 120px)/.9 var(--display); letter-spacing: 5px;
-    color: var(--red); -webkit-text-stroke: 1.5px var(--red); text-shadow: 3px 3px 0 var(--navy);
-}
-.tagline { margin: 8px 0 0; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; }
-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 24px; gap: 24px; }
-.card {
-    width: min(100%, 440px); background: var(--paper); border: 3px solid var(--navy); border-radius: 4px;
-    padding: 22px 22px 24px; text-align: center; box-shadow: 5px 5px 0 var(--navy);
-}
-.pitch { margin: 0 0 20px; font-size: 18px; line-height: 1.45; }
-.play {
-    display: inline-block; padding: 10px 44px; font: 400 34px/1.2 var(--display); letter-spacing: 6px;
-    color: var(--cream); background: var(--navy); text-decoration: none;
-    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-}
-.play:active { transform: translate(1px, 1px); }
-.facts { margin: 18px 0 0; font-size: 14px; opacity: .8; }
-/* On a computer: the game is made for phones. */
-.desktop { display: none; }
-.desktop p { margin: 0 0 10px; font-size: 16px; line-height: 1.45; }
-.address { font: 400 38px/1.1 var(--display); letter-spacing: 3px; margin: 6px 0 14px; }
-.qr { display: block; width: 180px; height: 180px; margin: 4px auto 14px; }
-.anyway { font-size: 14px; color: var(--navy); }
-@media (hover: hover) and (pointer: fine) and (min-width: 700px) {
-    .desktop { display: block; }
-    .phone-only { display: none; }
-}
-footer { padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 16px); text-align: center; font-size: 13px; letter-spacing: 1px; }
-footer button { font: inherit; color: inherit; background: none; border: none; text-decoration: underline; cursor: pointer; padding: 4px; }
-[data-lang]:not(.on) { display: none !important; }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<!-- scallenger.com's home page (docs/ui.md#home-page). Every text is in both languages (data-lang); site.js shows one.
+     __CARDS_<EDITION>__ is the edition's card count, rounded down, filled in by build.py. -->
 <header>
     <h1>SCALLENGER</h1>
     <p class="tagline" data-lang="fr">Chaque chose en son temps</p>
@@ -72,8 +24,10 @@ footer button { font: inherit; color: inherit; background: none; border: none; t
 </header>
 <main>
     <section class="card">
-        <p class="pitch" data-lang="fr">Un film, une bataille, un record… Glissez chaque événement au bon endroit de la frise, puis passez le téléphone. De 1 à 4 joueurs.</p>
-        <p class="pitch" data-lang="en">A film, a battle, a record… Slide each event into its place on the timeline, then pass the phone on. 1 to 4 players.</p>
+        <p class="hook" data-lang="fr">Qui est arrivé en premier : le Rubik’s Cube ou le Minitel ?</p>
+        <p class="hook" data-lang="en">Which came first: the Rubik’s Cube or the Walkman?</p>
+        <p data-lang="fr">Chaque carte raconte un événement, sans sa date. Glissez-la au bon endroit de la frise, puis passez le téléphone. De 1 à 4 joueurs, autour d’une table ou tout seul.</p>
+        <p data-lang="en">Every card tells of an event, but not its date. Slide it into its place on the timeline, then pass the phone on. 1 to 4 players, round a table or on your own.</p>
         <a class="play phone-only" href="play/"><span data-lang="fr">JOUER</span><span data-lang="en">PLAY</span></a>
         <div class="desktop">
             <p data-lang="fr">Scallenger se joue sur un téléphone : scannez ce code avec le vôtre, ou ouvrez cette adresse.</p>
@@ -82,29 +36,77 @@ footer button { font: inherit; color: inherit; background: none; border: none; t
             <div class="address">scallenger.com/play</div>
             <a class="anyway" href="play/"><span data-lang="fr">Jouer quand même sur cet ordinateur</span><span data-lang="en">Play on this computer anyway</span></a>
         </div>
-        <p class="facts" data-lang="fr">Gratuit, sans publicité, sans compte. Fonctionne hors ligne une fois ouvert.</p>
-        <p class="facts" data-lang="en">Free, no ads, no account. Works offline once opened.</p>
+        <p class="facts" data-lang="fr">Gratuit, sans publicité, sans compte. Fonctionne hors ligne. La partie est sauvegardée à chaque coup.</p>
+        <p class="facts" data-lang="en">Free, no ads, no account. Works offline. Your game is saved after every move.</p>
     </section>
+
+    <section class="card wide">
+        <h2><span data-lang="fr">◆ COMMENT JOUER ◆</span><span data-lang="en">◆ HOW TO PLAY ◆</span></h2>
+        <ol class="steps">
+            <li>
+                <span class="n">1</span>
+                <p data-lang="fr"><b>Choisissez</b><br>un thème, les joueurs et le nombre de cartes.</p>
+                <p data-lang="en"><b>Choose</b><br>a theme, the players and how many cards.</p>
+                <img class="shot" data-lang="fr" src="shots/fr-FR/1-choose.jpg" width="390" height="844" loading="lazy" alt="La liste des thèmes">
+                <img class="shot" data-lang="en" src="shots/en-GB/1-choose.jpg" width="390" height="844" loading="lazy" alt="The list of themes">
+            </li>
+            <li>
+                <span class="n">2</span>
+                <p data-lang="fr"><b>Placez</b><br>la carte : faites glisser la frise jusqu’au bon endroit, puis touchez pour placer. À une date ou deux près ? Vous marquez quand même. Et les cartes rapportent de plus en plus au fil de la partie.</p>
+                <p data-lang="en"><b>Place</b><br>the card: swipe the timeline to the right spot, then tap to place. Off by a date or two? You still score. And cards are worth more as the game goes on.</p>
+                <img class="shot" data-lang="fr" src="shots/fr-FR/2-place.jpg" width="390" height="844" loading="lazy" alt="Une carte à placer sur la frise">
+                <img class="shot" data-lang="en" src="shots/en-GB/2-place.jpg" width="390" height="844" loading="lazy" alt="A card to place on the timeline">
+            </li>
+            <li>
+                <span class="n">3</span>
+                <p data-lang="fr"><b>Passez</b><br>le téléphone au suivant. À la fin, le plus calé l’emporte.</p>
+                <p data-lang="en"><b>Pass</b><br>the phone to the next player. At the end, the biggest know-all wins.</p>
+                <img class="shot" data-lang="fr" src="shots/fr-FR/3-win.jpg" width="390" height="844" loading="lazy" alt="Les scores de fin de partie">
+                <img class="shot" data-lang="en" src="shots/en-GB/3-win.jpg" width="390" height="844" loading="lazy" alt="The scores at the end of a game">
+            </li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2><span data-lang="fr">◆ LES THÈMES ◆</span><span data-lang="en">◆ THE THEMES ◆</span></h2>
+        <p class="count" data-lang="fr">Plus de 13 000 cartes</p>
+        <p class="count" data-lang="en">Over 11,000 cards</p>
+        <p class="themes" data-lang="fr">Six thèmes pour toute la tablée :<br><b>Art · Cinéma · Histoire · Musique · Science · Sport</b></p>
+        <p class="themes" data-lang="en">Six themes for the whole table:<br><b>Art · Film · History · Music · Science · Sport</b></p>
+        <p class="themes" data-lang="fr">Trois pour les passionnés :<br><b>Football · Échecs · Informatique</b></p>
+        <p class="themes" data-lang="en">Three for the fans:<br><b>Football · Chess · Computing</b></p>
+    </section>
+
+    <section class="card text">
+        <h2 data-lang="fr">◆ UNE ÉDITION FRANÇAISE… ET UNE BRITANNIQUE ◆</h2>
+        <h2 data-lang="en">◆ A BRITISH EDITION… AND A FRENCH ONE ◆</h2>
+        <p data-lang="fr">Scallenger n’est pas traduit : chaque édition est écrite pour son public. La française a ses Louis de Funès, ses Gainsbourg et son Tour de France ; la britannique ses Doctor Who, son Coronation Street et sa FA Cup. Des milliers de cartes n’existent que d’un côté de la Manche.</p>
+        <p data-lang="en">Scallenger isn’t translated: each edition is written for its own players. The British one has its Doctor Who, its Coronation Street and its FA Cup; the French one its Louis de Funès, its Gainsbourg and its Tour de France. Thousands of cards only exist on one side of the Channel.</p>
+        <p data-lang="fr"><b>Vous croyez connaître les Anglais ?</b> Touchez le drapeau à côté du titre, dans l’app, et relevez le Scallenge.</p>
+        <p data-lang="en"><b>Think you know the French?</b> Tap the flag next to the title in the app, and take the Scallenge.</p>
+    </section>
+
+    <section class="card text">
+        <h2><span data-lang="fr">◆ SUR L’ÉCRAN D’ACCUEIL ◆</span><span data-lang="en">◆ ON YOUR HOME SCREEN ◆</span></h2>
+        <p data-lang="fr">C’est mieux : en plein écran, sans barre d’adresse, et ça marche même sans réseau.</p>
+        <p data-lang="en">It’s better there: full screen, no address bar, and it works without a signal.</p>
+        <ul class="install" data-lang="fr">
+            <li><b>iPhone :</b> dans Safari, touchez <i>Partager</i>, puis <i>Sur l’écran d’accueil</i>.</li>
+            <li><b>Android :</b> dans Chrome, menu ⋮, puis <i>Installer l’application</i>.</li>
+        </ul>
+        <ul class="install" data-lang="en">
+            <li><b>iPhone:</b> in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>.</li>
+            <li><b>Android:</b> in Chrome, menu ⋮, then <i>Install app</i>.</li>
+        </ul>
+    </section>
+
+    <a class="play phone-only" href="play/"><span data-lang="fr">JOUER</span><span data-lang="en">PLAY</span></a>
 </main>
 <footer>
+    <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
     <button type="button" data-lang="fr" data-switch="en">English</button>
     <button type="button" data-lang="en" data-switch="fr">Français</button>
 </footer>
-<script>
-"use strict";
-// French for French speakers, English for everyone else; the switch is remembered on this device. Not under
-// "scallenger.": the game shares this origin, and its telemetry reads those keys as "already installed".
-function setLang(lang) {
-    document.documentElement.lang = lang;
-    for (const el of document.querySelectorAll("[data-lang]")) el.classList.toggle("on", el.dataset.lang === lang);
-}
-let lang = "en";
-try { lang = localStorage.getItem("site.lang") || (navigator.language || "").slice(0, 2); } catch {}
-setLang(lang === "fr" ? "fr" : "en");
-for (const b of document.querySelectorAll("[data-switch]")) b.addEventListener("click", () => {
-    setLang(b.dataset.switch);
-    try { localStorage.setItem("site.lang", b.dataset.switch); } catch {}
-});
-</script>
+<script src="site.js"></script>
 </body>
 </html>
