@@ -31,13 +31,16 @@
 </header>
 <main>
     <section class="card">
-        <p class="hook" data-lang="fr">Qui est arrivé en premier : le Rubik’s Cube ou le Minitel ?</p>
-        <p class="hook" data-lang="en">Which came first: the Rubik’s Cube or the Walkman?</p>
+        <!-- The hook: site.js swaps the answers (HOOKS), and shows which came first. -->
+        <div class="hook">
+            <p class="line" data-lang="fr">Qui est arrivé en premier : <span class="answer">le Rubik’s Cube</span> ou <span class="answer">le Minitel</span> ?</p>
+            <p class="line" data-lang="en">Which came first: <span class="answer">the Rubik’s Cube</span> or <span class="answer">the Walkman</span>?</p>
+        </div>
         <p data-lang="fr">Chaque carte raconte un événement, sans sa date. Glissez-la au bon endroit de la frise, puis passez le téléphone. De 1 à 4 joueurs, autour d’une table ou tout seul.</p>
         <p data-lang="en">Every card tells of an event, but not its date. Slide it into its place on the timeline, then pass the phone on. 1 to 4 players, round a table or on your own.</p>
         <a class="play phone-only" href="play/"><span data-lang="fr">JOUER</span><span data-lang="en">PLAY</span></a>
         <div class="desktop">
-            <p data-lang="fr">Scallenger se joue sur un téléphone : scannez ce code avec le vôtre, ou ouvrez cette adresse.</p>
+            <p data-lang="fr">Scallenger se joue sur un téléphone : scannez ce code avec le vôtre, ou ouvrez cette adresse.</p>
             <p data-lang="en">Scallenger is played on a phone: scan this code with yours, or open this address.</p>
             <img class="qr" src="play-qr.svg" alt="">
             <div class="address">scallenger.com/play</div>
@@ -59,7 +62,7 @@
             </li>
             <li>
                 <span class="n">2</span>
-                <p data-lang="fr"><b>Placez</b><br>la carte : faites glisser la frise jusqu’au bon endroit, puis touchez pour placer. À une date ou deux près ? Vous marquez quand même. Et les cartes rapportent de plus en plus au fil de la partie.</p>
+                <p data-lang="fr"><b>Placez</b><br>la carte : faites glisser la frise jusqu’au bon endroit, puis touchez pour placer. À une date ou deux près ? Vous marquez quand même. Et les cartes rapportent de plus en plus au fil de la partie.</p>
                 <p data-lang="en"><b>Place</b><br>the card: swipe the timeline to the right spot, then tap to place. Off by a date or two? You still score. And cards are worth more as the game goes on.</p>
                 <img class="shot" data-lang="fr" src="shots/fr-FR/2-place.jpg" width="390" height="844" loading="lazy" alt="Une carte à placer sur la frise">
                 <img class="shot" data-lang="en" src="shots/en-GB/2-place.jpg" width="390" height="844" loading="lazy" alt="A card to place on the timeline">
@@ -77,29 +80,29 @@
     <section class="card">
         <h2><span data-lang="fr">◆ LES THÈMES ◆</span><span data-lang="en">◆ THE THEMES ◆</span></h2>
         <p class="count" data-lang="fr">Plus de 13 000 cartes</p>
-        <p class="count" data-lang="en">Over 11,000 cards</p>
-        <p class="themes" data-lang="fr">Six thèmes pour toute la tablée :<br><b>Art · Cinéma · Histoire · Musique · Science · Sport</b></p>
+        <p class="count" data-lang="en">Over 12,000 cards</p>
+        <p class="themes" data-lang="fr">Six thèmes pour toute la tablée :<br><b>Art · Cinéma · Histoire · Musique · Science · Sport</b></p>
         <p class="themes" data-lang="en">Six themes for the whole table:<br><b>Art · Film · History · Music · Science · Sport</b></p>
-        <p class="themes" data-lang="fr">Trois pour les passionnés :<br><b>Football · Échecs · Informatique</b></p>
+        <p class="themes" data-lang="fr">Trois pour les passionnés :<br><b>Football · Échecs · Informatique</b></p>
         <p class="themes" data-lang="en">Three for the fans:<br><b>Football · Chess · Computing</b></p>
     </section>
 
     <section class="card text">
         <h2 data-lang="fr">◆ UNE ÉDITION FRANÇAISE… ET UNE BRITANNIQUE ◆</h2>
         <h2 data-lang="en">◆ A BRITISH EDITION… AND A FRENCH ONE ◆</h2>
-        <p data-lang="fr">Scallenger n’est pas traduit : chaque édition est écrite pour son public. La française a ses Louis de Funès, ses Catherine Deneuve et son Tour de France ; la britannique ses Doctor Who, son Coronation Street et ses Lionesses. Des milliers de cartes n’existent que d’un côté de la Manche.</p>
+        <p data-lang="fr">Scallenger n’est pas traduit : chaque édition est écrite pour son public. La française a ses Louis de Funès, ses Catherine Deneuve et son Tour de France ; la britannique ses Doctor Who, son Coronation Street et ses Lionesses. Des milliers de cartes n’existent que d’un côté de la Manche.</p>
         <p data-lang="en">Scallenger isn’t translated: each edition is written for its own players. The British one has its Doctor Who, its Coronation Street and its Lionesses; the French one its Louis de Funès, its Catherine Deneuve and its Tour de France. Thousands of cards only exist on one side of the Channel.</p>
-        <p data-lang="fr"><b>Vous croyez connaître les Anglais ?</b> Touchez le drapeau à côté du titre, dans l’app, et relevez le Scallenge.</p>
+        <p data-lang="fr"><b>Vous croyez connaître les Anglais ?</b> Touchez le drapeau à côté du titre, dans l’app, et relevez le Scallenge.</p>
         <p data-lang="en"><b>Think you know the French?</b> Tap the flag next to the title in the app, and take the Scallenge.</p>
     </section>
 
     <section class="card text">
         <h2><span data-lang="fr">◆ SUR L’ÉCRAN D’ACCUEIL ◆</span><span data-lang="en">◆ ON YOUR HOME SCREEN ◆</span></h2>
-        <p data-lang="fr">C’est mieux : en plein écran, sans barre d’adresse, et ça marche même sans réseau.</p>
+        <p data-lang="fr">C’est mieux : en plein écran, sans barre d’adresse, et ça marche même sans réseau.</p>
         <p data-lang="en">It’s better there: full screen, no address bar, and it works without a signal.</p>
         <ul class="install" data-lang="fr">
-            <li><b>iPhone :</b> dans Safari, touchez <i>Partager</i>, puis <i>Sur l’écran d’accueil</i>.</li>
-            <li><b>Android :</b> dans Chrome, menu ⋮, puis <i>Installer l’application</i>.</li>
+            <li><b>iPhone :</b> dans Safari, touchez <i>Partager</i>, puis <i>Sur l’écran d’accueil</i>.</li>
+            <li><b>Android :</b> dans Chrome, menu ⋮, puis <i>Installer l’application</i>.</li>
         </ul>
         <ul class="install" data-lang="en">
             <li><b>iPhone:</b> in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>.</li>

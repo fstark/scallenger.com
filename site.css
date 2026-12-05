@@ -35,7 +35,18 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; padd
 .card p:last-child { margin-bottom: 0; }
 h2 { margin: 0 0 18px; font: 400 24px/1.2 var(--display); letter-spacing: 4px; text-align: center; }
 h3 { margin: 0 0 8px; font: 400 26px/1.15 var(--display); letter-spacing: 1px; }
-.card .hook { margin: 0 0 14px; font: 400 32px/1.15 var(--display); letter-spacing: 1px; }
+/* The hook (docs/ui.md#home-page): one sentence, as asked across a table. After a pause to think, the earlier
+   answer thickens (a growing outline: Pathway has no bold, and the width must not change) and turns red, the other
+   dissolves; then only the answers fade to the next question. The hook is as tall as its tallest question (site.js),
+   so the card never jumps. */
+.hook { display: grid; align-items: center; margin: 0 0 14px; }
+.card .line { margin: 0; font: 400 32px/1.15 var(--display); letter-spacing: 1px; }
+@media (max-width: 379px) { .card .line { font-size: 29px; } }
+.answer { -webkit-text-stroke: 0 currentColor;
+    transition: -webkit-text-stroke-width .6s ease-out, color .6s ease-out, opacity .8s ease-out, filter .8s ease-out; }
+.revealed .first { -webkit-text-stroke-width: 1.4px; color: var(--red); }
+.revealed .second { opacity: .2; filter: blur(1.5px); }
+.out .answer { opacity: 0; transition: opacity .5s; }
 .play {
     display: inline-block; padding: 10px 44px; font: 400 34px/1.2 var(--display); letter-spacing: 6px;
     color: var(--cream); background: var(--navy); text-decoration: none;
