@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scallenger</title>
+<meta name="description" content="Un jeu à se passer le téléphone : remettez les événements dans l’ordre. A pass-the-phone game: put events in order.">
+<meta property="og:title" content="Scallenger">
+<meta property="og:description" content="Un jeu à se passer le téléphone : remettez les événements dans l’ordre. A pass-the-phone game: put events in order.">
+<meta property="og:image" content="https://scallenger.com/play/icon-512.png">
+<meta property="og:url" content="https://scallenger.com/">
+<meta name="theme-color" content="#f6f0e1">
+<link rel="icon" href="play/icon-192.png">
+<link rel="apple-touch-icon" href="play/apple-touch-icon.png">
+<style>
+/* scallenger.com's home page (docs/ui.md#home-page), in the game's poster style (app/style.css). The game is in play/. */
+@font-face { font-family: "Pathway Gothic One"; src: url(fonts/PathwayGothicOne-latin.woff2) format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400 700; src: url(fonts/NunitoSans-latin.woff2) format("woff2"); }
+:root {
+    --navy: #15304a; --cream: #f6f0e1; --paper: #fbf8f0; --sky: #8fd3ea; --sky2: #b9e4f2; --red: #d6453b;
+    --display: "Pathway Gothic One", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--sky); }
+body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font-family: "Nunito Sans", sans-serif; color: var(--navy);
+    background: repeating-conic-gradient(from -90deg at 50% 108%, var(--sky2) 0 6deg, var(--sky) 6deg 12deg) fixed;
+}
+header {
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 16px 20px; text-align: center; background: var(--cream);
+    border-bottom: 3px solid var(--navy); box-shadow: 0 3px 0 var(--cream), 0 6px 0 var(--navy);
+}
+h1 {
+    margin: 0; font: 400 clamp(64px, 18vw, 120px)/.9 var(--display); letter-spacing: 5px;
+    color: var(--red); -webkit-text-stroke: 1.5px var(--red); text-shadow: 3px 3px 0 var(--navy);
+}
+.tagline { margin: 8px 0 0; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 24px; gap: 24px; }
+.card {
+    width: min(100%, 440px); background: var(--paper); border: 3px solid var(--navy); border-radius: 4px;
+    padding: 22px 22px 24px; text-align: center; box-shadow: 5px 5px 0 var(--navy);
+}
+.pitch { margin: 0 0 20px; font-size: 18px; line-height: 1.45; }
+.play {
+    display: inline-block; padding: 10px 44px; font: 400 34px/1.2 var(--display); letter-spacing: 6px;
+    color: var(--cream); background: var(--navy); text-decoration: none;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.play:active { transform: translate(1px, 1px); }
+.facts { margin: 18px 0 0; font-size: 14px; opacity: .8; }
+/* On a computer: the game is made for phones. */
+.desktop { display: none; }
+.desktop p { margin: 0 0 10px; font-size: 16px; line-height: 1.45; }
+.address { font: 400 38px/1.1 var(--display); letter-spacing: 3px; margin: 6px 0 14px; }
+.qr { display: block; width: 180px; height: 180px; margin: 4px auto 14px; }
+.anyway { font-size: 14px; color: var(--navy); }
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+    .desktop { display: block; }
+    .phone-only { display: none; }
+}
+footer { padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 16px); text-align: center; font-size: 13px; letter-spacing: 1px; }
+footer button { font: inherit; color: inherit; background: none; border: none; text-decoration: underline; cursor: pointer; padding: 4px; }
+[data-lang]:not(.on) { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+    <h1>SCALLENGER</h1>
+    <p class="tagline" data-lang="fr">Chaque chose en son temps</p>
+    <p class="tagline" data-lang="en">Are you up to the Scallenge?</p>
+</header>
+<main>
+    <section class="card">
+        <p class="pitch" data-lang="fr">Un film, une bataille, un record… Glissez chaque événement au bon endroit de la frise, puis passez le téléphone. De 1 à 4 joueurs.</p>
+        <p class="pitch" data-lang="en">A film, a battle, a record… Slide each event into its place on the timeline, then pass the phone on. 1 to 4 players.</p>
+        <a class="play phone-only" href="play/"><span data-lang="fr">JOUER</span><span data-lang="en">PLAY</span></a>
+        <div class="desktop">
+            <p data-lang="fr">Scallenger se joue sur un téléphone : scannez ce code avec le vôtre, ou ouvrez cette adresse.</p>
+            <p data-lang="en">Scallenger is played on a phone: scan this code with yours, or open this address.</p>
+            <img class="qr" src="play-qr.svg" alt="">
+            <div class="address">scallenger.com/play</div>
+            <a class="anyway" href="play/"><span data-lang="fr">Jouer quand même sur cet ordinateur</span><span data-lang="en">Play on this computer anyway</span></a>
+        </div>
+        <p class="facts" data-lang="fr">Gratuit, sans publicité, sans compte. Fonctionne hors ligne une fois ouvert.</p>
+        <p class="facts" data-lang="en">Free, no ads, no account. Works offline once opened.</p>
+    </section>
+</main>
+<footer>
+    <button type="button" data-lang="fr" data-switch="en">English</button>
+    <button type="button" data-lang="en" data-switch="fr">Français</button>
+</footer>
+<script>
+"use strict";
+// French for French speakers, English for everyone else; the switch is remembered on this device. Not under
+// "scallenger.": the game shares this origin, and its telemetry reads those keys as "already installed".
+function setLang(lang) {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll("[data-lang]")) el.classList.toggle("on", el.dataset.lang === lang);
+}
+let lang = "en";
+try { lang = localStorage.getItem("site.lang") || (navigator.language || "").slice(0, 2); } catch {}
+setLang(lang === "fr" ? "fr" : "en");
+for (const b of document.querySelectorAll("[data-switch]")) b.addEventListener("click", () => {
+    setLang(b.dataset.switch);
+    try { localStorage.setItem("site.lang", b.dataset.switch); } catch {}
+});
+</script>
+</body>
+</html>
