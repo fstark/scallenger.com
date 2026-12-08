@@ -121,9 +121,15 @@ footer a, footer button { font: inherit; color: inherit; background: none; borde
 .menu .flag { flex: none; width: 36px; height: 24px; outline: 1.5px solid var(--navy); }
 .menu [aria-current] { background: var(--navy); color: var(--cream); }
 .menu [aria-current] .flag { outline-color: var(--cream); }
-/* The editions card: each edition's flag framed like the game's editions screen, its name, three of its own names. */
+/* The editions card: each edition's flag framed like the game's editions screen, its name, three of its own names;
+   a tap on another edition opens its page. */
 .editions { display: grid; gap: 14px; margin: 4px 0 18px; padding: 0; list-style: none; }
-.editions li { display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; align-items: center; }
+.editions .row {
+    display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; align-items: center; text-decoration: none;
+}
+/* The other editions' rows open their pages: the name underlined under the pointer, the row pressed on a tap. */
+a.row:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.row:active { transform: translate(1px, 1px); }
 .editions .flag {
     grid-row: span 2; width: 54px; height: 36px; margin: 4px;
     border: 2px solid var(--navy); box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--navy);

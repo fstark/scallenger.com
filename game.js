@@ -55,6 +55,7 @@ const Scallenger = (() => {
 
     // Moves a card from the chosen gap to its correct gap. A group of identical dates is one move;
     // a group made only of cards placed this round is free. Steps list each group jumped, in order.
+    // off: the moves, signed: + the card was placed too high (dated too recent), − too low (too old).
     function locate(board, year, gap, round) {
         let index = gap;
         let moves = 0;
@@ -70,6 +71,7 @@ const Scallenger = (() => {
             if (counts) moves++;
             steps.push({ count: start - index, cost: counts });
         }
+        const up = moves;
         while (index < board.length && board[index].year > year) {
             const y = board[index].year;
             const start = index;
@@ -81,15 +83,15 @@ const Scallenger = (() => {
             if (counts) moves++;
             steps.push({ count: index - start, cost: counts });
         }
-        return { index, moves, steps };
+        return { index, moves, off: (moves - up) - up, steps };
     }
 
     function play(s, gap) {
         const card = currentCard(s);
         const player = currentPlayer(s);
-        const { index, moves, steps } = locate(s.board, card.year, gap, s.round);
+        const { index, moves, off, steps } = locate(s.board, card.year, gap, s.round);
         const points = isLastRound(s) ? (moves ? 0 : s.available) : Math.max(0, s.available - moves);
-        s.board.splice(index, 0, { ...card, player, round: s.round, points, max: s.available });
+        s.board.splice(index, 0, { ...card, player, round: s.round, points, max: s.available, off });
         s.deck.shift();
         s.last = { index, player };
         return { index, steps };
@@ -149,12 +151,16 @@ const Scallenger = (() => {
     // A game in numbers, finished or abandoned, for the statistics (docs/telemetry.md#games):
     // round: rounds completed; max: the most one player could score (the first player's, who has played the most);
     // scores: every player's total, in ranking order; before: the same players' totals before the last round, once
-    // it is played (null otherwise); perfect, imperfect, failed: the placements of the whole game.
+    // it is played (null otherwise); perfect, imperfect, failed: the placements of the whole game; cards: every card
+    // placed, in play order (round, then turn): id, off (see locate) and points; null when a card has no off (a save
+    // from before it was kept).
     function summary(s) {
         const rows = ranking(s);
         const cardsOf = p => s.board.filter(c => c.player === p);
         const sum = (cards, key) => cards.reduce((total, c) => total + c[key], 0);
         const last = totalRounds(s) - 1;
+        const placed = s.board.filter(c => c.player !== SYSTEM_PLAYER)
+            .sort((a, b) => a.round - b.round || s.players.indexOf(a.player) - s.players.indexOf(b.player));
         return {
             round: s.round,
             max: sum(cardsOf(s.players[0]), "max"),
@@ -163,6 +169,7 @@ const Scallenger = (() => {
             perfect: sum(rows, "perfect"),
             imperfect: sum(rows, "imperfect"),
             failed: sum(rows, "failed"),
+            cards: placed.every(c => typeof c.off === "number") ? placed.map(c => ({ id: c.id, off: c.off, points: c.points })) : null,
         };
     }
 
