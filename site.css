@@ -2,7 +2,7 @@
 @font-face { font-family: "Pathway Gothic One"; src: url(fonts/PathwayGothicOne-latin.woff2) format("woff2"); }
 @font-face { font-family: "Nunito Sans"; font-weight: 400 700; src: url(fonts/NunitoSans-latin.woff2) format("woff2"); }
 :root {
-    --navy: #15304a; --cream: #f6f0e1; --paper: #fbf8f0; --sky: #8fd3ea; --sky2: #b9e4f2; --red: #d6453b;
+    --navy: #15304a; --cream: #f6f0e1; --paper: #fbf8f0; --sky: #8fd3ea; --sky2: #b9e4f2; --red: #d6453b; --p1: #e69f00;
     --display: "Pathway Gothic One", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -94,4 +94,48 @@ footer {
     padding: 14px 16px calc(env(safe-area-inset-bottom, 0px) + 16px); font-size: 13px; letter-spacing: 1px;
 }
 footer a, footer button { font: inherit; color: inherit; background: none; border: none; text-decoration: underline; cursor: pointer; padding: 4px; }
-[data-lang]:not(.on) { display: none !important; }
+
+/* The editions (docs/ui.md#home-page). Their flags are the game's (app/index.html, copied by build.py), in its palette. */
+.flag svg, .sticker svg { display: block; width: 100%; height: 100%; }
+/* The edition's flag at the end of the wordmark, tilted like a sticker, as in the game: it opens the menu. */
+.wordmark { position: relative; display: inline-block; }
+.sticker {
+    position: absolute; top: 9px; right: -15px; width: 36px; height: 24px; padding: 0; cursor: pointer;
+    border: 2px solid var(--cream); background: var(--cream); outline: 1.5px solid var(--navy);
+    box-shadow: 3px 3px 0 1.5px var(--navy); transform: rotate(12deg);
+}
+.sticker::after { content: ""; position: absolute; inset: -12px; }
+/* The menu: a paper card hanging from the sticker, one row per edition, the visitor's first (site.js), this page's
+   filled navy like the game's current tab. */
+.menu {
+    position: absolute; z-index: 2; top: calc(100% - 6px); right: -18px; width: 232px;
+    margin: 0; padding: 6px; list-style: none; text-align: left;
+    background: var(--paper); border: 3px solid var(--navy); border-radius: 4px; box-shadow: 5px 5px 0 var(--navy);
+}
+.menu[hidden] { display: none; }
+.menu li + li { border-top: 1px solid rgb(21 48 74 / .15); }
+.menu a {
+    display: flex; align-items: center; gap: 14px; padding: 9px 10px; text-decoration: none;
+    font: 400 24px/1 var(--display); letter-spacing: 3px;
+}
+.menu .flag { flex: none; width: 36px; height: 24px; outline: 1.5px solid var(--navy); }
+.menu [aria-current] { background: var(--navy); color: var(--cream); }
+.menu [aria-current] .flag { outline-color: var(--cream); }
+/* The editions card: each edition's flag framed like the game's editions screen, its name, three of its own names. */
+.editions { display: grid; gap: 14px; margin: 4px 0 18px; padding: 0; list-style: none; }
+.editions li { display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; align-items: center; }
+.editions .flag {
+    grid-row: span 2; width: 54px; height: 36px; margin: 4px;
+    border: 2px solid var(--navy); box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--navy);
+}
+.editions b { font: 400 24px/1 var(--display); letter-spacing: 3px; }
+.editions .names { font-size: 14px; line-height: 1.3; opacity: .85; }
+/* Someone else's page (a shared link): a navy band at the top offers the visitor's edition, like the game's update band. */
+.band {
+    display: flex; align-items: center; gap: 10px; padding: 9px 8px 9px 14px; background: var(--navy); color: var(--cream);
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.band[hidden] { display: none; }
+.band a { flex: 1; display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.band .flag { flex: none; width: 27px; height: 18px; outline: 1.5px solid var(--cream); }
+.band .close { padding: 2px 8px; font: 400 22px/1 sans-serif; color: inherit; background: none; border: none; cursor: pointer; }

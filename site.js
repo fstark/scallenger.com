@@ -1,42 +1,63 @@
 "use strict";
-// French for French speakers, English for everyone else; the switch is remembered on this device. Not under
-// "scallenger.": the game shares this origin, and its telemetry reads those keys as "already installed".
-function setLang(lang) {
-    document.documentElement.lang = lang;
-    for (const el of document.querySelectorAll("[data-lang]")) el.classList.toggle("on", el.dataset.lang === lang);
+// scallenger.com's pages (docs/ui.md#home-page). Their data, from build.py: {edition: this page's (null on the root
+// pages, which only send the visitor on), page: where a root page sends to (index or privacy), homes: who gets each
+// edition first (facts/editions.txt), pages: the editions with a page, in editions.txt order, band: {edition: the band
+// that offers it}, hooks: this edition's [earlier, later] pairs}.
+const DATA = JSON.parse(document.getElementById("site-data").textContent);
+// The edition chosen with the sticker, remembered on this device; the game reads it too, to put its flag on top. Not
+// under "scallenger.": the game's telemetry reads those keys as "already installed".
+const CHOICE = "site.edition", BAND_OFF = "site.band";
+const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+};
+// The visitor's edition: the one chosen here, otherwise the browser's languages (homeEdition in game.js). Before 0.9.49
+// the site was French or English (site.lang).
+function visitorEdition() {
+    const old = { fr: "fr-FR", en: "en-GB" }[store.get("site.lang")];
+    if (old && !store.get(CHOICE)) store.set(CHOICE, old);
+    const chosen = store.get(CHOICE);
+    if (DATA.pages.includes(chosen)) return chosen;
+    return Scallenger.homeEdition(navigator.languages || [navigator.language || ""], DATA.homes, DATA.pages);
 }
-let lang = "en";
-try { lang = localStorage.getItem("site.lang") || (navigator.language || "").slice(0, 2); } catch {}
-setLang(lang === "fr" ? "fr" : "en");
-for (const b of document.querySelectorAll("[data-switch]")) b.addEventListener("click", () => {
-    setLang(b.dataset.switch);
-    try { localStorage.setItem("site.lang", b.dataset.switch); } catch {}
-    hook();
-});
+const pageOf = id => `${id.toLowerCase()}/`;
+
+if (!DATA.edition) {
+    // scallenger.com/ and its old privacy.html: on to the visitor's edition.
+    location.replace(pageOf(visitorEdition()) + (DATA.page === "privacy" ? "privacy.html" : "") + location.hash);
+} else {
+    const visitor = visitorEdition();
+    // The visitor's edition first, in the menu and in the editions card, as on the game's editions screen.
+    for (const list of document.querySelectorAll(".menu, .editions")) {
+        const row = list.querySelector(`[data-edition="${visitor}"]`);
+        if (row) list.prepend(row);
+    }
+    // The sticker's menu. A tap on an edition remembers it.
+    const sticker = document.querySelector(".sticker"), menu = document.querySelector(".menu");
+    const open = on => { menu.hidden = !on; sticker.setAttribute("aria-expanded", on); };
+    sticker.addEventListener("click", event => { event.stopPropagation(); open(menu.hidden); });
+    document.addEventListener("click", event => { if (!menu.contains(event.target)) open(false); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") open(false); });
+    for (const link of document.querySelectorAll("[data-edition] a, a[data-edition]"))
+        link.addEventListener("click", () => store.set(CHOICE, link.closest("[data-edition]").dataset.edition));
+    // Someone else's page (a shared link): a band offers the visitor's, once.
+    const band = document.querySelector(".band");
+    if (visitor !== DATA.edition && store.get(BAND_OFF) !== "off") {
+        const link = band.querySelector("a");
+        link.href = `../${pageOf(visitor)}`;
+        link.lang = visitor;
+        link.dataset.edition = visitor;
+        band.querySelector("use").setAttribute("href", `#flag-${visitor}`);
+        band.querySelector(".msg").textContent = DATA.band[visitor];
+        link.addEventListener("click", () => store.set(CHOICE, visitor));
+        band.querySelector(".close").addEventListener("click", () => { band.hidden = true; store.set(BAND_OFF, "off"); });
+        band.hidden = false;
+    }
+}
 
 // The home page's hook: which came first? Each pair is [the earlier, the later], both in the game's cards of that
 // edition, so a Scallenger expert knows the answer. A random first pair, then the others in order, the two answers
 // in random order. Paused while the page is hidden; with reduced motion, one random question, no reveal.
-const HOOKS = {
-    fr: [
-        ["les requins", "les arbres"], ["les dinosaures", "les fleurs"],
-        ["l’université de Cambridge", "Mexico"], ["le briquet", "l’allumette"],
-        ["Frankenstein", "la photographie"], ["le fax", "le téléphone"], ["Nintendo", "la Ford T"],
-        ["le Coca-Cola", "la tour Eiffel"], ["la Joconde volée", "le naufrage du Titanic"],
-        ["la télévision", "le pain de mie tranché"], ["Mickey", "Tintin"], ["le premier jeu vidéo", "Youri Gagarine"],
-        ["la pilule", "Barbie"], ["Astérix", "les Beatles"], ["Apple", "Star Wars"], ["le Web", "le premier SMS"],
-        ["Twitter", "l’iPhone"], ["le Rubik’s Cube", "le Minitel"],
-    ],
-    en: [
-        ["sharks", "trees"], ["dinosaurs", "flowers"], ["Cambridge University", "Mexico City"],
-        ["the lighter", "the match"], ["Frankenstein", "photography"], ["the fax", "the telephone"],
-        ["Nintendo", "the Model T Ford"], ["Coca-Cola", "the Eiffel Tower"],
-        ["the Mona Lisa theft", "the sinking of the Titanic"], ["television", "sliced bread"],
-        ["Mickey Mouse", "Tintin"], ["the first video game", "Yuri Gagarin"], ["the Pill", "Barbie"],
-        ["Asterix", "the Beatles"], ["Apple", "Star Wars"], ["the Web", "the first text message"],
-        ["Twitter", "the iPhone"], ["the FA Cup", "the telephone"], ["the BBC", "sliced bread"],
-    ],
-};
 const THINK = 3800, HOLD = 2600, FADE = 500;
 let run = 0;
 const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -72,9 +93,9 @@ function fit(line, pairs) {
 }
 async function hook() {
     const id = ++run;
-    const line = document.querySelector(".line.on");
+    const line = document.querySelector(".line");
     if (!line) return;
-    const pairs = HOOKS[document.documentElement.lang];
+    const pairs = DATA.hooks;
     let i = Math.floor(Math.random() * pairs.length);
     line.classList.remove("revealed", "out");
     show(line, pairs[i]);
@@ -96,4 +117,4 @@ async function hook() {
         line.classList.remove("revealed", "out");
     }
 }
-hook();
+if (DATA.edition) hook();

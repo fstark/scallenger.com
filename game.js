@@ -1,0 +1,196 @@
+"use strict";
+
+// Game logic only (no DOM), also run by scallenger.com's pages (site/build.py). State is a plain object so it can be saved as JSON.
+const Scallenger = (() => {
+    // The player colours, by index (games store the index); their names are UI strings (see ui.js).
+    const COLORS = ["blue", "orange", "pink", "green"];
+    const SYSTEM_PLAYER = -1;
+
+    function shuffle(items) {
+        for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+        }
+        return items;
+    }
+
+    function availablePoints(cardsPlayed) {
+        return Math.floor(cardsPlayed / 6) + 1;
+    }
+
+    // facts: array of [id, year, text, ...]; players: color indices, in play order (the order they were picked).
+    // rank (VÉRIFIER mode): fact => group; lower groups are drawn first, random within a group.
+    // The two board cards come from the end of the draw: board rows cannot be checked.
+    function newGame(theme, facts, cardCount, players, rank) {
+        let pool = shuffle(facts.slice());
+        if (rank) pool = pool.map(f => [rank(f), f]).sort((a, b) => a[0] - b[0]).map(([, f]) => f);
+        const drawn = pool.slice(0, cardCount + 2).map(([id, year, text]) => ({ id, year, text }));
+        const deck = rank ? [...drawn.slice(-2), ...drawn.slice(0, -2)] : drawn;
+        const board = deck.splice(0, 2)
+            .map(f => ({ ...f, player: SYSTEM_PLAYER, round: -1, points: 0, max: 0 }))
+            .sort((a, b) => b.year - a.year);
+        const s = {
+            theme,
+            cardCount,
+            players: [...players],
+            board,
+            deck,
+            turn: 0,
+            round: 0,
+            available: 0,
+            last: null,
+            over: false,
+            ...(rank ? { mode: "verify" } : {}),
+        };
+        s.available = roundPoints(s);
+        return s;
+    }
+
+    const currentPlayer = s => s.players[s.turn % s.players.length];
+    const currentCard = s => s.deck[0];
+    const totalRounds = s => s.cardCount / s.players.length;
+    // The last round is quitte ou double: doubled points, all or nothing (docs/game.md#last-round-quitte-ou-double).
+    const isLastRound = s => !s.over && s.round === totalRounds(s) - 1;
+    const roundPoints = s => availablePoints(s.turn) * (isLastRound(s) ? 2 : 1);
+
+    // Moves a card from the chosen gap to its correct gap. A group of identical dates is one move;
+    // a group made only of cards placed this round is free. Steps list each group jumped, in order.
+    function locate(board, year, gap, round) {
+        let index = gap;
+        let moves = 0;
+        const steps = [];
+        while (index > 0 && board[index - 1].year < year) {
+            const y = board[index - 1].year;
+            const start = index;
+            let counts = false;
+            while (index > 0 && board[index - 1].year === y) {
+                if (board[index - 1].round !== round) counts = true;
+                index--;
+            }
+            if (counts) moves++;
+            steps.push({ count: start - index, cost: counts });
+        }
+        while (index < board.length && board[index].year > year) {
+            const y = board[index].year;
+            const start = index;
+            let counts = false;
+            while (index < board.length && board[index].year === y) {
+                if (board[index].round !== round) counts = true;
+                index++;
+            }
+            if (counts) moves++;
+            steps.push({ count: index - start, cost: counts });
+        }
+        return { index, moves, steps };
+    }
+
+    function play(s, gap) {
+        const card = currentCard(s);
+        const player = currentPlayer(s);
+        const { index, moves, steps } = locate(s.board, card.year, gap, s.round);
+        const points = isLastRound(s) ? (moves ? 0 : s.available) : Math.max(0, s.available - moves);
+        s.board.splice(index, 0, { ...card, player, round: s.round, points, max: s.available });
+        s.deck.shift();
+        s.last = { index, player };
+        return { index, steps };
+    }
+
+    // s.last is kept so the next card can show the previous result.
+    function next(s) {
+        s.turn++;
+        if (s.turn >= s.cardCount) {
+            s.over = true;
+            s.round++;
+        } else if (s.turn % s.players.length === 0) {
+            s.round++;
+            s.available = roundPoints(s);
+        }
+    }
+
+    function outcome(card) {
+        if (card.points === card.max) return "perfect";
+        return card.points > 0 ? "imperfect" : "failed";
+    }
+
+    function scores(s) {
+        const res = {};
+        for (const p of s.players) {
+            res[p] = { total: 0, inRound: 0, played: false, perfect: 0, imperfect: 0, failed: 0 };
+        }
+        for (const c of s.board) {
+            const r = res[c.player];
+            if (!r) continue;
+            if (c.round === s.round) {
+                r.inRound += c.points;
+                r.played = true;
+            } else {
+                r.total += c.points;
+            }
+            r[outcome(c)]++;
+        }
+        return res;
+    }
+
+    // Sorted by total, perfect, imperfect; equal rows share the same rank.
+    // Winners are decided on the total alone: every player with the best total has rank 0.
+    function ranking(s) {
+        const sc = scores(s);
+        const rows = s.players.map(p => ({ player: p, ...sc[p], total: sc[p].total + sc[p].inRound }));
+        rows.sort((a, b) => b.total - a.total || b.perfect - a.perfect || b.imperfect - a.imperfect);
+        rows.forEach((r, i) => {
+            const prev = rows[i - 1];
+            r.rank = r.total === rows[0].total ? 0
+                : prev && prev.total === r.total && prev.perfect === r.perfect && prev.imperfect === r.imperfect
+                    ? prev.rank : i;
+        });
+        return rows;
+    }
+
+    // A game in numbers, finished or abandoned, for the statistics (docs/telemetry.md#games):
+    // round: rounds completed; max: the most one player could score (the first player's, who has played the most);
+    // scores: every player's total, in ranking order; before: the same players' totals before the last round, once
+    // it is played (null otherwise); perfect, imperfect, failed: the placements of the whole game.
+    function summary(s) {
+        const rows = ranking(s);
+        const cardsOf = p => s.board.filter(c => c.player === p);
+        const sum = (cards, key) => cards.reduce((total, c) => total + c[key], 0);
+        const last = totalRounds(s) - 1;
+        return {
+            round: s.round,
+            max: sum(cardsOf(s.players[0]), "max"),
+            scores: rows.map(r => r.total),
+            before: s.over ? rows.map(r => sum(cardsOf(r.player).filter(c => c.round < last), "points")) : null,
+            perfect: sum(rows, "perfect"),
+            imperfect: sum(rows, "imperfect"),
+            failed: sum(rows, "failed"),
+        };
+    }
+
+    // The edition a device gets first, its flag on top (facts/editions.txt; also scallenger.com's, see site/site.js).
+    // languages: the browser's, most wanted first (navigator.languages); homes: {edition: [tags]} in editions.txt
+    // order; available: the editions that can be offered (playable in the app, with a page on the site). For each
+    // language in turn: the edition with that id, then the one listing that tag, then the one listing its language
+    // alone; when no language finds one, the edition listing *.
+    function homeEdition(languages, homes, available) {
+        const ids = Object.keys(homes).filter(id => available.includes(id));
+        const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+        const listing = tag => ids.find(id => homes[id].some(t => same(t, tag)));
+        for (const language of languages || []) {
+            const found = ids.find(id => same(id, language)) || listing(language) || listing(language.split("-")[0]);
+            if (found) return found;
+        }
+        return listing("*") || ids[0];
+    }
+
+    // The editions as offered: the home edition first, then editions.txt order.
+    function editionOrder(ids, home) {
+        return ids.includes(home) ? [home, ...ids.filter(id => id !== home)] : ids;
+    }
+
+    return {
+        COLORS, availablePoints, homeEdition, editionOrder, newGame, currentPlayer, currentCard,
+        totalRounds, isLastRound, locate, play, next, outcome, scores, ranking, summary,
+    };
+})();
+
+if (typeof module !== "undefined") module.exports = Scallenger;

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scallenger</title>
+<meta name="description" content="Un jeu à se passer le téléphone : remettez les événements dans l’ordre.">
+<!-- The preview of a shared link (iMessage, WhatsApp…): site/share.png, made by site/shots.py. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scallenger">
+<meta property="og:title" content="Scallenger">
+<meta property="og:description" content="Un jeu à se passer le téléphone : remettez les événements dans l’ordre.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://scallenger.com/fr-fr/">
+<meta property="og:image" content="https://scallenger.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scallenger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f0e1">
+<link rel="canonical" href="https://scallenger.com/fr-fr/">
+<link rel="alternate" hreflang="fr-FR" href="https://scallenger.com/fr-fr/">
+<link rel="alternate" hreflang="en-GB" href="https://scallenger.com/en-gb/">
+<link rel="alternate" hreflang="x-default" href="https://scallenger.com/">
+<link rel="icon" href="../play/icon-192.png">
+<link rel="apple-touch-icon" href="../play/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- scallenger.com's home page, one per edition, at /<edition>/ (docs/ui.md#home-page), filled in by build.py: a key in
+     double braces is the edition's text (site/strings/<EDITION>.json), an UPPERCASE one what the build makes. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="flag-fr-FR" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice">
+        <rect width="1" height="2" style="fill: var(--navy)"/>
+        <rect x="1" width="1" height="2" style="fill: var(--cream)"/>
+        <rect x="2" width="1" height="2" style="fill: var(--red)"/>
+    </symbol>
+<symbol id="flag-en-GB" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
+        <rect width="60" height="30" style="fill: var(--navy)"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" style="stroke: var(--cream)" stroke-width="6"/>
+        <!-- The red saltire is counterchanged: each arm sits on one side of the white one. -->
+        <g style="fill: var(--red)">
+            <polygon points="-6,-3 30,15 29.106,16.789 -6.894,-1.211"/>
+            <polygon points="30,15 66,33 66.894,31.211 30.894,13.211"/>
+            <polygon points="-6,33 30,15 30.894,16.789 -5.106,34.789"/>
+            <polygon points="30,15 66,-3 65.106,-4.789 29.106,13.211"/>
+        </g>
+        <path d="M30,0 V30 M0,15 H60" style="stroke: var(--cream)" stroke-width="10"/>
+        <path d="M30,0 V30 M0,15 H60" style="stroke: var(--red)" stroke-width="6"/>
+    </symbol>
+</svg>
+<div class="band" hidden><a><span class="flag"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></span><span class="msg"></span> →</a><button type="button" class="close" aria-label="Fermer">×</button></div>
+<header>
+    <div class="wordmark"><h1>SCALLENGER</h1><button type="button" class="sticker" aria-label="Changer d’édition" aria-expanded="false"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></button><ul class="menu" hidden>
+<li data-edition="fr-FR"><a href="../fr-fr/" lang="fr-FR" aria-current=page><span class="flag"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></span>FRANÇAIS</a></li>
+<li data-edition="en-GB"><a href="../en-gb/" lang="en-GB"><span class="flag"><svg aria-hidden="true"><use href="#flag-en-GB"/></svg></span>BRITISH</a></li>
+</ul></div>
+    <p class="tagline">Chaque chose en son temps</p>
+</header>
+<main>
+    <section class="card">
+        <!-- The hook: site.js swaps the answers (the edition's hooks), and shows which came first. -->
+        <div class="hook">
+            <p class="line">Qui est arrivé en premier : <span class="answer">le Rubik’s Cube</span> ou <span class="answer">le Minitel</span> ?</p>
+        </div>
+        <p>Chaque carte raconte un événement, sans sa date. Glissez-la au bon endroit de la frise, puis passez le téléphone. De 1 à 4 joueurs, autour d’une table ou tout seul.</p>
+        <a class="play phone-only" href="../play/">JOUER</a>
+        <div class="desktop">
+            <p>Scallenger se joue sur un téléphone : scannez ce code avec le vôtre, ou ouvrez cette adresse.</p>
+            <img class="qr" src="../play-qr.svg" alt="">
+            <div class="address">scallenger.com/play</div>
+            <a class="anyway" href="../play/">Jouer quand même sur cet ordinateur</a>
+        </div>
+        <p class="facts">Gratuit, sans publicité, sans compte. Fonctionne hors ligne. La partie est sauvegardée à chaque coup.</p>
+    </section>
+
+    <section class="card wide">
+        <h2>◆ COMMENT JOUER ◆</h2>
+        <ol class="steps">
+            <li>
+                <span class="n">1</span>
+                <p><b>Choisissez</b><br>un thème, les joueurs et le nombre de cartes.</p>
+                <img class="shot" src="../shots/fr-FR/1-choose.jpg" width="390" height="844" loading="lazy" alt="La liste des thèmes">
+            </li>
+            <li>
+                <span class="n">2</span>
+                <p><b>Placez</b><br>la carte : faites glisser la frise jusqu’au bon endroit, puis touchez pour placer. À une date ou deux près ? Vous marquez quand même. Et les cartes rapportent de plus en plus au fil de la partie.</p>
+                <img class="shot" src="../shots/fr-FR/2-place.jpg" width="390" height="844" loading="lazy" alt="Une carte à placer sur la frise">
+            </li>
+            <li>
+                <span class="n">3</span>
+                <p><b>Passez</b><br>le téléphone au suivant. À la fin, le plus calé l’emporte.</p>
+                <img class="shot" src="../shots/fr-FR/3-win.jpg" width="390" height="844" loading="lazy" alt="Les scores de fin de partie">
+            </li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2>◆ LES THÈMES ◆</h2>
+        <p class="count">Plus de 13 000 cartes</p>
+        <p class="themes">Pour toute la tablée :<br><b>ART · CINÉMA · HISTOIRE · MUSIQUE · SCIENCE · SPORT</b></p>
+<p class="themes">Pour les passionnés :<br><b>FOOTBALL · ÉCHECS · INFORMATIQUE</b></p>
+    </section>
+
+    <section class="card text">
+        <h2>◆ LES ÉDITIONS ◆</h2>
+        <p>Scallenger n’est pas traduit : chaque édition est écrite pour son public, avec des milliers de cartes qu’on ne trouve dans aucune autre.</p>
+        <ul class="editions">
+<li data-edition="fr-FR" lang="fr-FR"><span class="flag"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></span><b>FRANÇAIS</b><span class="names">Louis de Funès · Catherine Deneuve · Tour de France</span></li>
+<li data-edition="en-GB" lang="en-GB"><span class="flag"><svg aria-hidden="true"><use href="#flag-en-GB"/></svg></span><b>BRITISH</b><span class="names">Doctor Who · Coronation Street · the Lionesses</span></li>
+</ul>
+        <p><b>Vous croyez connaître vos voisins ?</b> Touchez le drapeau à côté du titre, dans l’app, et relevez le Scallenge.</p>
+    </section>
+
+    <section class="card text">
+        <h2>◆ SUR L’ÉCRAN D’ACCUEIL ◆</h2>
+        <p>C’est mieux : en plein écran, sans barre d’adresse, et ça marche même sans réseau.</p>
+        <ul class="install">
+            <li><b>iPhone :</b> dans Safari, touchez <i>Partager</i>, puis <i>Sur l’écran d’accueil</i>.</li>
+            <li><b>Android :</b> dans Chrome, menu ⋮, puis <i>Installer l’application</i>.</li>
+        </ul>
+    </section>
+
+    <a class="play phone-only" href="../play/">JOUER</a>
+</main>
+<footer>
+    <a href="privacy.html">Confidentialité</a>
+    <a href="../en-gb/" lang="en-GB" data-edition="en-GB">BRITISH</a>
+</footer>
+<script type="application/json" id="site-data">{"edition": "fr-FR", "homes": {"fr-FR": ["fr"], "en-GB": ["en", "*"], "de-DE": ["de"]}, "pages": ["fr-FR", "en-GB"], "band": {"fr-FR": "Voir l’édition française", "en-GB": "See the British edition"}, "hooks": [["les requins", "les arbres"], ["les dinosaures", "les fleurs"], ["l’université de Cambridge", "Mexico"], ["le briquet", "l’allumette"], ["Frankenstein", "la photographie"], ["le fax", "le téléphone"], ["Nintendo", "la Ford T"], ["le Coca-Cola", "la tour Eiffel"], ["la Joconde volée", "le naufrage du Titanic"], ["la télévision", "le pain de mie tranché"], ["Mickey", "Tintin"], ["le premier jeu vidéo", "Youri Gagarine"], ["la pilule", "Barbie"], ["Astérix", "les Beatles"], ["Apple", "Star Wars"], ["le Web", "le premier SMS"], ["Twitter", "l’iPhone"], ["le Rubik’s Cube", "le Minitel"]]}</script>
+<script src="../game.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
