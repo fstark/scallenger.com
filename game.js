@@ -46,9 +46,7 @@ const Scallenger = (() => {
     function newGame(theme, facts, cardCount, players, draw = "levels") {
         const levels = draw !== "random";
         const drawn = levels ? drawByLevel(facts, cardCount, players) : shuffle(facts.slice()).slice(0, cardCount + 2);
-        // Drawn by level, a card keeps its level: its colour is the card's (ui.js, withLevel).
-        const deck = drawn.map(([id, year, text, level]) =>
-            levels && typeof level === "number" ? { id, year, text, level } : { id, year, text });
+        const deck = drawn.map(([id, year, text]) => ({ id, year, text }));
         const board = deck.splice(0, 2)
             .map(f => ({ ...f, player: SYSTEM_PLAYER, round: -1, points: 0, max: 0 }))
             .sort((a, b) => b.year - a.year);
@@ -63,7 +61,8 @@ const Scallenger = (() => {
             available: 0,
             last: null,
             over: false,
-            // "levels" or "random". A game saved before 0.9.56 has none (drawn at random) or "draw" (by level).
+            // "levels" or "random". A game saved before 0.9.56 has none (drawn at random) or "draw" (by level); one saved
+            // by 0.9.56 also has each card's level (its colour was the card's background then).
             draw: levels ? "levels" : "random",
         };
         s.available = roundPoints(s);
