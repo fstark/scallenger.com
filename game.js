@@ -30,22 +30,45 @@ const Scallenger = (() => {
         return [...Array(green).fill(0), ...Array(rounds - green - red).fill(1), ...Array(red).fill(2)];
     }
 
+    // The second board card (docs/game.md#the-card-draw), taken out of a shuffled pool: the next one at least
+    // BOARD_APART years from the first board card, or the farthest there is.
+    const BOARD_APART = 10;
+    function apart(pool, first) {
+        if (!first || !pool.length) return undefined;
+        const gap = i => Math.abs(pool[i][1] - first[1]);
+        let pick = pool.length - 1;
+        for (let i = pool.length - 1; i >= 0; i--) {
+            if (gap(i) >= BOARD_APART) { pick = i; break; }
+            if (gap(i) > gap(pick)) pick = i;
+        }
+        return pool.splice(pick, 1)[0];
+    }
+
     // The facts of a game, the two board cards first: every player of a round gets a card of that round's colour, and
     // the board cards are green. A colour that runs out gives way to the others.
     function drawByLevel(facts, cardCount, players) {
         const pools = [[], [], []];
         const rest = [];
         for (const f of shuffle(facts.slice())) (colourOf(f[3]) === null ? rest : pools[colourOf(f[3])]).push(f);
-        const take = c => (pools[c].length ? pools[c] : pools.find(p => p.length) ?? rest).pop();
-        const colours = [0, 0, ...drawSchedule(cardCount / players.length).flatMap(c => Array(players.length).fill(c))];
-        return colours.map(take).filter(Boolean);
+        const pool = c => pools[c].length ? pools[c] : pools.find(p => p.length) ?? rest;
+        const take = c => pool(c).pop();
+        const first = take(0);
+        const board = [first, apart(pool(0), first)];
+        const colours = drawSchedule(cardCount / players.length).flatMap(c => Array(players.length).fill(c));
+        return [...board, ...colours.map(take)].filter(Boolean);
+    }
+
+    function drawAtRandom(facts, cardCount) {
+        const pool = shuffle(facts.slice());
+        const first = pool.pop();
+        return [first, apart(pool, first), ...pool.slice(0, cardCount)].filter(Boolean);
     }
 
     // facts: array of [id, year, text, level?]; players: color indices, in play order (the order they were picked).
     // draw: "levels" (drawByLevel), or "random" for any card at random (testers' random flag, docs/game.md#testers).
     function newGame(theme, facts, cardCount, players, draw = "levels") {
         const levels = draw !== "random";
-        const drawn = levels ? drawByLevel(facts, cardCount, players) : shuffle(facts.slice()).slice(0, cardCount + 2);
+        const drawn = levels ? drawByLevel(facts, cardCount, players) : drawAtRandom(facts, cardCount);
         // Each card keeps its level, shown as 1 to 3 stars (docs/ui.md#cards); a fact without one has none.
         const deck = drawn.map(([id, year, text, level]) => ({ id, year, text, ...(typeof level === "number" ? { level } : {}) }));
         const board = deck.splice(0, 2)
