@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scallenger</title>
+<meta name="description" content="A pass-the-phone game: put events in order.">
+<!-- The preview of a shared link (iMessage, WhatsApp…): site/share.png, made by site/shots.py. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scallenger">
+<meta property="og:title" content="Scallenger">
+<meta property="og:description" content="A pass-the-phone game: put events in order.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://scallenger.com/en-us/">
+<meta property="og:image" content="https://scallenger.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scallenger">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f0e1">
+<link rel="canonical" href="https://scallenger.com/en-us/">
+<link rel="alternate" hreflang="fr-FR" href="https://scallenger.com/fr-fr/">
+<link rel="alternate" hreflang="en-GB" href="https://scallenger.com/en-gb/">
+<link rel="alternate" hreflang="de-DE" href="https://scallenger.com/de-de/">
+<link rel="alternate" hreflang="en-US" href="https://scallenger.com/en-us/">
+<link rel="alternate" hreflang="x-default" href="https://scallenger.com/">
+<link rel="icon" href="../play/icon-192.png">
+<link rel="apple-touch-icon" href="../play/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<!-- scallenger.com's home page, one per edition, at /<edition>/ (docs/ui.md#home-page), filled in by build.py: a key in
+     double braces is the edition's text (site/strings/<EDITION>.json), an UPPERCASE one what the build makes. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="flag-fr-FR" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice">
+        <rect width="1" height="2" style="fill: var(--navy)"/>
+        <rect x="1" width="1" height="2" style="fill: var(--cream)"/>
+        <rect x="2" width="1" height="2" style="fill: var(--red)"/>
+    </symbol>
+<symbol id="flag-en-GB" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
+        <rect width="60" height="30" style="fill: var(--navy)"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" style="stroke: var(--cream)" stroke-width="6"/>
+        <!-- The red saltire is counterchanged: each arm sits on one side of the white one. -->
+        <g style="fill: var(--red)">
+            <polygon points="-6,-3 30,15 29.106,16.789 -6.894,-1.211"/>
+            <polygon points="30,15 66,33 66.894,31.211 30.894,13.211"/>
+            <polygon points="-6,33 30,15 30.894,16.789 -5.106,34.789"/>
+            <polygon points="30,15 66,-3 65.106,-4.789 29.106,13.211"/>
+        </g>
+        <path d="M30,0 V30 M0,15 H60" style="stroke: var(--cream)" stroke-width="10"/>
+        <path d="M30,0 V30 M0,15 H60" style="stroke: var(--red)" stroke-width="6"/>
+    </symbol>
+<symbol id="flag-de-DE" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice">
+        <rect width="5" height="1" style="fill: var(--navy)"/>
+        <rect y="1" width="5" height="1" style="fill: var(--red)"/>
+        <rect y="2" width="5" height="1" style="fill: var(--p1)"/>
+    </symbol>
+<symbol id="flag-en-US" viewBox="0 0 19 13" preserveAspectRatio="xMidYMid slice">
+        <rect width="19" height="13" style="fill: var(--cream)"/>
+        <path d="M0,0.5 H19 M0,2.5 H19 M0,4.5 H19 M0,6.5 H19 M0,8.5 H19 M0,10.5 H19 M0,12.5 H19" style="stroke: var(--red)" stroke-width="1"/>
+        <rect width="7.6" height="7" style="fill: var(--navy)"/>
+        <g style="fill: var(--cream)">
+            <circle cx="0.75" cy="0.70" r="0.32"/> <circle cx="1.97" cy="0.70" r="0.32"/> <circle cx="3.19" cy="0.70" r="0.32"/> <circle cx="4.41" cy="0.70" r="0.32"/> <circle cx="5.63" cy="0.70" r="0.32"/> <circle cx="6.85" cy="0.70" r="0.32"/>
+            <circle cx="1.36" cy="2.10" r="0.32"/> <circle cx="2.58" cy="2.10" r="0.32"/> <circle cx="3.80" cy="2.10" r="0.32"/> <circle cx="5.02" cy="2.10" r="0.32"/> <circle cx="6.24" cy="2.10" r="0.32"/> <circle cx="0.75" cy="3.50" r="0.32"/>
+            <circle cx="1.97" cy="3.50" r="0.32"/> <circle cx="3.19" cy="3.50" r="0.32"/> <circle cx="4.41" cy="3.50" r="0.32"/> <circle cx="5.63" cy="3.50" r="0.32"/> <circle cx="6.85" cy="3.50" r="0.32"/> <circle cx="1.36" cy="4.90" r="0.32"/>
+            <circle cx="2.58" cy="4.90" r="0.32"/> <circle cx="3.80" cy="4.90" r="0.32"/> <circle cx="5.02" cy="4.90" r="0.32"/> <circle cx="6.24" cy="4.90" r="0.32"/> <circle cx="0.75" cy="6.30" r="0.32"/> <circle cx="1.97" cy="6.30" r="0.32"/>
+            <circle cx="3.19" cy="6.30" r="0.32"/> <circle cx="4.41" cy="6.30" r="0.32"/> <circle cx="5.63" cy="6.30" r="0.32"/> <circle cx="6.85" cy="6.30" r="0.32"/>
+        </g>
+    </symbol>
+</svg>
+<div class="band" hidden><a><span class="flag"><svg aria-hidden="true"><use href="#flag-en-US"/></svg></span><span class="msg"></span> →</a><button type="button" class="close" aria-label="Close">×</button></div>
+<header>
+    <div class="wordmark"><h1>SCALLENGER</h1><button type="button" class="sticker" aria-label="Change edition" aria-expanded="false"><svg aria-hidden="true"><use href="#flag-en-US"/></svg></button><ul class="menu" hidden>
+<li data-edition="en-US"><a href="../en-us/" lang="en-US" aria-current=page><span class="flag"><svg aria-hidden="true"><use href="#flag-en-US"/></svg></span>AMERICAN</a></li>
+<li data-edition="fr-FR"><a href="../fr-fr/" lang="fr-FR"><span class="flag"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></span>FRANÇAIS</a></li>
+<li data-edition="en-GB"><a href="../en-gb/" lang="en-GB"><span class="flag"><svg aria-hidden="true"><use href="#flag-en-GB"/></svg></span>BRITISH</a></li>
+<li data-edition="de-DE"><a href="../de-de/" lang="de-DE"><span class="flag"><svg aria-hidden="true"><use href="#flag-de-DE"/></svg></span>DEUTSCH</a></li>
+</ul></div>
+    <p class="tagline">Are you up to the Scallenge?</p>
+</header>
+<main>
+    <section class="card">
+        <!-- The hook: site.js swaps the answers (the edition's hooks), and shows which came first. -->
+        <div class="hook">
+            <p class="line">Which came first: <span class="answer">Twitter</span> or <span class="answer">the iPhone</span>?</p>
+        </div>
+        <p>Every card tells of an event, but not its date. Slide it into its place on the timeline, then pass the phone. 1 to 4 players, around a table or on your own.</p>
+        <a class="play phone-only" href="../play/">PLAY</a>
+        <div class="desktop">
+            <p>Scallenger is played on a phone: scan this code with yours, or open this address.</p>
+            <img class="qr" src="../play-qr.svg" alt="">
+            <div class="address">scallenger.com/play</div>
+            <a class="anyway" href="../play/">Play on this computer anyway</a>
+        </div>
+        <p class="facts">Free, no ads, no account. Works offline. Your game is saved after every move.</p>
+    </section>
+
+    <section class="card wide">
+        <h2>◆ HOW TO PLAY ◆</h2>
+        <ol class="steps">
+            <li>
+                <span class="n">1</span>
+                <p><b>Choose</b><br>a theme, the players, and how many cards.</p>
+                <img class="shot" src="../shots/en-US/1-choose.jpg" width="390" height="844" loading="lazy" alt="The list of themes">
+            </li>
+            <li>
+                <span class="n">2</span>
+                <p><b>Place</b><br>the card: swipe the timeline to the right spot, then tap to place. Off by a date or two? You still score. And cards are worth more as the game goes on.</p>
+                <img class="shot" src="../shots/en-US/2-place.jpg" width="390" height="844" loading="lazy" alt="A card to place on the timeline">
+            </li>
+            <li>
+                <span class="n">3</span>
+                <p><b>Pass</b><br>the phone to the next player. At the end, the biggest know-it-all wins.</p>
+                <img class="shot" src="../shots/en-US/3-win.jpg" width="390" height="844" loading="lazy" alt="The scores at the end of a game">
+            </li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2>◆ THE THEMES ◆</h2>
+        <p class="count">Over 13,000 cards</p>
+        <p class="themes">For the whole table:<br><b>ART · MOVIES · HISTORY · MUSIC · SCIENCE · SPORTS</b></p>
+<p class="themes">For the fans:<br><b>COMPUTING · CHESS · FOOTBALL · BASEBALL · BASKETBALL</b></p>
+    </section>
+
+    <section class="card text">
+        <h2>◆ THE EDITIONS ◆</h2>
+        <p>Scallenger isn’t translated: each edition is written for its own players, with thousands of cards you won’t find in any other.</p>
+        <ul class="editions">
+<li data-edition="en-US" lang="en-US"><div class="row"><span class="flag"><svg aria-hidden="true"><use href="#flag-en-US"/></svg></span><b>AMERICAN</b><span class="names">Babe Ruth · Saturday Night Live · Dr. Seuss</span></div></li>
+<li data-edition="fr-FR" lang="fr-FR"><a class="row" href="../fr-fr/"><span class="flag"><svg aria-hidden="true"><use href="#flag-fr-FR"/></svg></span><b>FRANÇAIS</b><span class="names">Louis de Funès · Catherine Deneuve · Tour de France</span></a></li>
+<li data-edition="en-GB" lang="en-GB"><a class="row" href="../en-gb/"><span class="flag"><svg aria-hidden="true"><use href="#flag-en-GB"/></svg></span><b>BRITISH</b><span class="names">Doctor Who · Coronation Street · the Lionesses</span></a></li>
+<li data-edition="de-DE" lang="de-DE"><a class="row" href="../de-de/"><span class="flag"><svg aria-hidden="true"><use href="#flag-de-DE"/></svg></span><b>DEUTSCH</b><span class="names">Heinz Rühmann · Tatort · Herbert Grönemeyer</span></a></li>
+</ul>
+        <p><b>Think you know the rest of the world?</b> Tap the flag next to the title in the app, and take the Scallenge.</p>
+    </section>
+
+    <section class="card text">
+        <h2>◆ ON YOUR HOME SCREEN ◆</h2>
+        <p>It’s better there: full screen, no address bar, and it works with no signal.</p>
+        <ul class="install">
+            <li><b>iPhone:</b> in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>.</li>
+            <li><b>Android:</b> in Chrome, menu ⋮, then <i>Install app</i>.</li>
+        </ul>
+    </section>
+
+    <a class="play phone-only" href="../play/">PLAY</a>
+</main>
+<footer>
+    <a href="privacy.html">Privacy</a>
+    <a href="../fr-fr/" lang="fr-FR" data-edition="fr-FR">FRANÇAIS</a> <a href="../en-gb/" lang="en-GB" data-edition="en-GB">BRITISH</a> <a href="../de-de/" lang="de-DE" data-edition="de-DE">DEUTSCH</a>
+</footer>
+<script type="application/json" id="site-data">{"edition": "en-US", "homes": {"fr-FR": ["fr"], "en-GB": ["en", "*"], "de-DE": ["de"], "en-US": ["en-CA", "es-US"]}, "pages": ["fr-FR", "en-GB", "de-DE", "en-US"], "band": {"fr-FR": "Voir l’édition française", "en-GB": "See the British edition", "de-DE": "Zur deutschen Ausgabe", "en-US": "See the American edition"}, "hooks": [["sharks", "trees"], ["dinosaurs", "flowers"], ["the Great Pyramid", "the last woolly mammoths"], ["Frankenstein", "photography"], ["the fax machine", "the telephone"], ["blue jeans", "the Statue of Liberty"], ["Coca-Cola", "the Eiffel Tower"], ["Nintendo", "the Model T"], ["the Mona Lisa theft", "the sinking of the Titanic"], ["television", "sliced bread"], ["Route 66", "Kool-Aid"], ["Mickey Mouse", "Superman"], ["Monopoly", "the Golden Gate Bridge"], ["Disneyland", "Hawaii statehood"], ["the first video game", "Yuri Gagarin"], ["the first Super Bowl", "Sesame Street"], ["Apple", "Star Wars"], ["the Web", "the first text message"], ["Twitter", "the iPhone"]]}</script>
+<script src="../game.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
