@@ -18,14 +18,9 @@ const Scallenger = (() => {
         return Math.floor(cardsPlayed / 6) + 1;
     }
 
-    // facts: array of [id, year, text, ...]; players: color indices, in play order (the order they were picked).
-    // rank (VÉRIFIER mode): fact => group; lower groups are drawn first, random within a group.
-    // The two board cards come from the end of the draw: board rows cannot be checked.
-    function newGame(theme, facts, cardCount, players, rank) {
-        let pool = shuffle(facts.slice());
-        if (rank) pool = pool.map(f => [rank(f), f]).sort((a, b) => a[0] - b[0]).map(([, f]) => f);
-        const drawn = pool.slice(0, cardCount + 2).map(([id, year, text]) => ({ id, year, text }));
-        const deck = rank ? [...drawn.slice(-2), ...drawn.slice(0, -2)] : drawn;
+    // facts: array of [id, year, text]; players: color indices, in play order (the order they were picked).
+    function newGame(theme, facts, cardCount, players) {
+        const deck = shuffle(facts.slice()).slice(0, cardCount + 2).map(([id, year, text]) => ({ id, year, text }));
         const board = deck.splice(0, 2)
             .map(f => ({ ...f, player: SYSTEM_PLAYER, round: -1, points: 0, max: 0 }))
             .sort((a, b) => b.year - a.year);
@@ -40,7 +35,6 @@ const Scallenger = (() => {
             available: 0,
             last: null,
             over: false,
-            ...(rank ? { mode: "verify" } : {}),
         };
         s.available = roundPoints(s);
         return s;
