@@ -22,8 +22,8 @@ const Scallenger = (() => {
     // it has none.
     const colourOf = level => typeof level !== "number" ? null : level < 33 ? 0 : level < 66 ? 1 : 2;
 
-    // The new card draw (testers' draw flag, docs/game.md#testers): the colour of each round, easiest first. Half the
-    // rounds are green (rounded up), the rest two thirds blue and one third red: 6 rounds give 3, 2 and 1.
+    // The card draw (docs/game.md#the-card-draw): the colour of each round, easiest first. Half the rounds are green
+    // (rounded up), the rest two thirds blue and one third red: 6 rounds give 3, 2 and 1.
     function drawSchedule(rounds) {
         const green = Math.ceil(rounds / 2);
         const red = Math.round((rounds - green) / 3);
@@ -42,13 +42,13 @@ const Scallenger = (() => {
     }
 
     // facts: array of [id, year, text, level?]; players: color indices, in play order (the order they were picked).
-    // draw: "draw" for the new card draw (drawByLevel), otherwise any card at random.
-    function newGame(theme, facts, cardCount, players, draw = "") {
-        const drawn = draw === "draw" ? drawByLevel(facts, cardCount, players)
-            : shuffle(facts.slice()).slice(0, cardCount + 2);
-        // The new card draw keeps each card's level, which testers see on the cards (docs/game.md#testers).
+    // draw: "levels" (drawByLevel), or "random" for any card at random (testers' random flag, docs/game.md#testers).
+    function newGame(theme, facts, cardCount, players, draw = "levels") {
+        const levels = draw !== "random";
+        const drawn = levels ? drawByLevel(facts, cardCount, players) : shuffle(facts.slice()).slice(0, cardCount + 2);
+        // Drawn by level, a card keeps its level: its colour is the card's (ui.js, withLevel).
         const deck = drawn.map(([id, year, text, level]) =>
-            draw === "draw" && typeof level === "number" ? { id, year, text, level } : { id, year, text });
+            levels && typeof level === "number" ? { id, year, text, level } : { id, year, text });
         const board = deck.splice(0, 2)
             .map(f => ({ ...f, player: SYSTEM_PLAYER, round: -1, points: 0, max: 0 }))
             .sort((a, b) => b.year - a.year);
@@ -63,8 +63,8 @@ const Scallenger = (() => {
             available: 0,
             last: null,
             over: false,
-            // Only for the new card draw: a game saved before it has none, and was drawn at random.
-            ...(draw === "draw" ? { draw } : {}),
+            // "levels" or "random". A game saved before 0.9.56 has none (drawn at random) or "draw" (by level).
+            draw: levels ? "levels" : "random",
         };
         s.available = roundPoints(s);
         return s;
