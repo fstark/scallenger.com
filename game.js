@@ -195,6 +195,18 @@ const Scallenger = (() => {
         return rows;
     }
 
+    // What a player can still win (docs/game.md#player-details): the points of each turn left to them, in order, the
+    // last one doubled (quitte ou double); empty once they have played their last card.
+    function toWin(s, player) {
+        const n = s.players.length, rounds = totalRounds(s);
+        const played = s.board.some(c => c.player === player && c.round === s.round);
+        const left = [];
+        for (let r = s.over ? rounds : s.round + (played ? 1 : 0); r < rounds; r++) {
+            left.push(availablePoints(r * n) * (r === rounds - 1 ? 2 : 1));
+        }
+        return left;
+    }
+
     // A game in numbers, finished or abandoned, for the statistics (docs/telemetry.md#games):
     // round: rounds completed; max: the most one player could score (the first player's, who has played the most);
     // scores: every player's total, in ranking order; before: the same players' totals before the last round, once
@@ -243,7 +255,7 @@ const Scallenger = (() => {
 
     return {
         COLORS, availablePoints, homeEdition, editionOrder, colourOf, drawSchedule, newGame, currentPlayer, currentCard,
-        totalRounds, isLastRound, locate, play, next, outcome, scores, ranking, summary,
+        totalRounds, isLastRound, locate, play, next, outcome, scores, ranking, toWin, summary,
     };
 })();
 
