@@ -45,12 +45,13 @@ const Scallenger = (() => {
     }
 
     // The facts of a game, the two board cards first: every player of a round gets a card of that round's colour, and
-    // the board cards are green. A colour that runs out gives way to the others.
+    // the board cards are green. A colour that runs out (no theme is that short) gives way to blue, the middle one, then
+    // to the other; facts with no level come last.
     function drawByLevel(facts, cardCount, players) {
         const pools = [[], [], []];
         const rest = [];
         for (const f of shuffle(facts.slice())) (colourOf(f[3]) === null ? rest : pools[colourOf(f[3])]).push(f);
-        const pool = c => pools[c].length ? pools[c] : pools.find(p => p.length) ?? rest;
+        const pool = c => [c, 1, 0, 2].map(k => pools[k]).find(p => p.length) ?? rest;
         const take = c => pool(c).pop();
         const first = take(0);
         const board = [first, apart(pool(0), first)];
